@@ -34,6 +34,43 @@ Verify the server responds:
 curl -fsS http://127.0.0.1:11434/api/tags
 ```
 
+## Install Docker
+
+**Linux** — use your distribution's package manager, then enable the service:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+```
+
+Log out and back in (or run `newgrp docker`) for group membership to take effect.
+
+**macOS** — download Docker Desktop from https://www.docker.com/products/docker-desktop/ or install with Homebrew:
+
+```sh
+brew install --cask docker
+```
+
+**Windows** — download Docker Desktop from https://www.docker.com/products/docker-desktop/ and run the installer.
+
+Verify Docker works:
+
+```sh
+docker run --rm hello-world
+```
+
 ## Install in Ollama
 
 Run these commands with Ollama running:
