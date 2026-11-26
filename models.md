@@ -2,6 +2,38 @@
 
 The game reads installed models from the Ollama server at `http://127.0.0.1:11434`. Use Ollama 0.40.4 or newer for the decision models below.
 
+## Install Ollama
+
+**Linux**
+
+```sh
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+**macOS**
+
+Download the app from https://ollama.com/download, or install with Homebrew:
+
+```sh
+brew install --cask ollama
+```
+
+**Windows**
+
+Download the installer from https://ollama.com/download and run it.
+
+Then start Ollama (it runs at `http://127.0.0.1:11434`):
+
+```sh
+ollama serve
+```
+
+Verify the server responds:
+
+```sh
+curl -fsS http://127.0.0.1:11434/api/tags
+```
+
 ## Install in Ollama
 
 Run these commands with Ollama running:
